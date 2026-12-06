@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zano Unit Converter</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a1a;color:#e0e0ff;font-family:system-ui,sans-serif;padding:20px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  h1{color:#8a6cff;margin-bottom:8px;text-align:center}
+  .sub{color:#999;margin-bottom:20px;text-align:center}
+  .card{background:#111128;border:1px solid #2a2a4a;border-radius:14px;padding:20px;width:100%;max-width:460px}
+  label{display:block;margin:12px 0 6px;font-size:.9rem;color:#bbb}
+  input{width:100%;padding:12px;background:#0d0d20;border:1px solid #333;border-radius:8px;color:#fff;font-size:1rem}
+  button{width:100%;margin-top:14px;padding:12px;background:#6c4cff;color:#fff;border:none;border-radius:8px;cursor:pointer}
+  .result{margin-top:16px;padding:12px;background:#0d0d20;border-radius:8px;font-family:monospace;word-break:break-all}
+  .note{margin-top:16px;font-size:.8rem;color:#777;text-align:center;max-width:460px}
+</style>
+</head>
+<body>
+  <h1>Zano Unit Converter</h1>
+  <div class="sub">1 ZANO = 1,000,000,000,000 atomic units (12 decimals)</div>
+  <div class="card">
+    <label>ZANO → Atomic</label>
+    <input id="zano" type="number" step="any" placeholder="1.5">
+    <button onclick="toAtomic()">Convert to Atomic</button>
+    <div id="atomicOut" class="result"></div>
+
+    <label style="margin-top:22px">Atomic → ZANO</label>
+    <input id="atomic" type="number" placeholder="1500000000000">
+    <button onclick="toZano()">Convert to ZANO</button>
+    <div id="zanoOut" class="result"></div>
+  </div>
+  <div class="note">Useful for developers, explorers, and precise amount calculations.</div>
+<script>
+const COIN = 1000000000000n; // 10^12
+function toAtomic() {
+  const v = document.getElementById('zano').value;
+  if (!v) return;
+  const [whole, frac = ''] = v.split('.');
+  const fracPadded = (frac + '000000000000').slice(0, 12);
+  const atomic = BigInt(whole || 0) * COIN + BigInt(fracPadded);
+  document.getElementById('atomicOut').textContent = atomic.toString();
+}
+function toZano() {
+  const v = document.getElementById('atomic').value;
+  if (!v) return;
+  const a = BigInt(v);
+  const whole = a / COIN;
+  const frac = (a % COIN).toString().padStart(12, '0').replace(/0+$/, '');
+  document.getElementById('zanoOut').textContent = frac ? `${whole}.${frac}` : whole.toString();
+}
+</script>
+</body>
+</html>
